@@ -640,6 +640,7 @@ O arquivo gravado pelo Samba pertence a `fulano.tal` e ao grupo `lsor-g0`, os me
 | `NT_STATUS_LOGON_FAILURE` | Conta sem `smbpasswd -a`, ou senha diferente | Cadastre de novo com `smbpasswd -a` |
 | `NT_STATUS_ACCESS_DENIED` para um integrante | Integrante fora do `lsor-g0` no LDAP | `id fulano.tal` no `arquivos` |
 | Arquivo gravado sem o grupo `lsor-g0` | Pasta sem o bit setgid | `sudo chmod 2770 /srv/arquivos/grupo0` |
+| Could not start TLS encryption. | tenta usar o startTLS, mas sem sucesso | adiciona `ldap_id_use_start_tls = false` em [domain/grupo0] no arquivo etc/sssd/sssd.conf |
 
 ---
 
