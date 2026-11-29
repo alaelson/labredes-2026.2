@@ -378,7 +378,7 @@ getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 {print $1, $3}'   # deve sobra
 Faça primeiro na VM `cliente` e teste; depois repita no `www` e no `arquivos`. Até a Aula 11, repita nas outras seis VMs (inclusive `gw` e `ldap`) [5, 6].
 
 ```bash
-sudo apt-get install -y sssd-ldap libnss-sss libpam-sss ldap-utils
+sudo apt-get install -y sssd-ldap libnss-sss libpam-sss ldap-utils sssd-tools
 sudo nano /etc/sssd/sssd.conf
 ```
 
@@ -397,6 +397,7 @@ ldap_search_base = dc=grupo0,dc=bsi-26-2,dc=maceio,dc=lab
 cache_credentials = true
 # Projeto sem TLS: libera o bind com senha em texto puro na rede interna
 ldap_auth_disable_tls_never_use_in_production = true
+ldap_id_use_start_tls = false
 ```
 
 | Linha | Função |
@@ -428,6 +429,11 @@ sudo sshd -t && sudo systemctl restart ssh
 getent passwd fulano.tal       # fulano.tal:*:10001:10000:Fulano de Tal:/home/fulano.tal:/bin/bash
 id fulano.tal                  # grupo lsor-g0 (10000)
 grep fulano.tal /etc/passwd    # não aparece: a conta não é local
+```
+**DICA: Se precisar apagar o cache do SSSD**
+```bash
+sudo sss_cache -E
+sudo systemctl restart sssd
 ```
 
 > **Mantenha o `administrador` local em todas as VMs.** É o acesso de emergência se o LDAP ou o DNS caírem.
