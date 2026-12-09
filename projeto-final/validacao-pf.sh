@@ -9,7 +9,7 @@
 #   - cada servidor (ns1, ns2, www, bd, samba, ldap), por SSH com o
 #     administrador: nome, rede, rota pelo gw, DNS, internet, SSSD, sudo e o
 #     serviço da VM;
-#   - os serviços vistos de fora da VM, como um cliente: DNS (direto, reverso,
+#   - os serviços vistos de fora da VM, como quem testa de outra VM: DNS (direto, reverso,
 #     serial, views), LDAP, login com a conta de um integrante em todas as
 #     VMs, Samba, web com /admin e SFTP restrito do novato.
 #
@@ -370,7 +370,7 @@ r_www(){
   apache2ctl -M 2>/dev/null | grep -q php && _ok "Módulo PHP carregado" || _falha "Módulo PHP não carregado"
   apache2ctl -M 2>/dev/null | grep -q authnz_ldap && _ok "Módulo authnz_ldap carregado" || _falha "Módulo authnz_ldap não carregado"
   php -m 2>/dev/null | grep -qi pdo_mysql && _ok "php-mysql (pdo_mysql) instalado" || _falha "php-mysql não instalado"
-  sshdn=$(sshd -T -C "user=$NOVATO,host=cliente,addr=$GWIP" 2>/dev/null)
+  sshdn=$(sshd -T -C "user=$NOVATO,host=teste,addr=$GWIP" 2>/dev/null)
   grep -qi '^chrootdirectory /srv/sftp' <<<"$sshdn" && _ok "SSH: $NOVATO com ChrootDirectory /srv/sftp" || _falha "SSH: $NOVATO sem ChrootDirectory /srv/sftp/..."
   grep -qi '^forcecommand internal-sftp' <<<"$sshdn" && _ok "SSH: $NOVATO com ForceCommand internal-sftp" || _falha "SSH: $NOVATO sem ForceCommand internal-sftp"
   [[ "$(stat -c '%U %a' /srv/sftp/$NOVATO 2>/dev/null)" =~ ^root\ 7[0-5][0-5]$ ]] \
